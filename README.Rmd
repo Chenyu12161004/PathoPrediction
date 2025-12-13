@@ -31,7 +31,7 @@ output: github_document
 
 This package is built around a single Random Forest (RF) model (at 80% split). During development, other models like XGBoost were also evaluated. While all these models showed well enough overall performance, the Random Forest model demonstrated higher Sensitivity. This means it is better at correctly identifying true pathogenic variants, which minimizes the risk of missing a potentially significant variant, providing a more cautious and reliable result. 
 
-```{r performance-table, echo=FALSE}
+```{r performance-table, echo=FALSE, message=FALSE, warning=FALSE}
 devtools::load_all()
 knitr::kable(
   performance_metrics,
@@ -64,14 +64,14 @@ You can install the development version of `PathoPrediction` from GitHub with:
 ## Usage
 
 First, load the package:
-```{r example-load-package}
+```{r example-load-package, message=FALSE, warning=FALSE}
 devtools::load_all()
 ```
 
 ### Data validation
 
 Before making predictions, it is a good practice to validate the input data. The `validate_input_data()` function checks for required columns and data types.
-```{r validation-example}
+```{r validation-example, message=FALSE, warning=FALSE}
 # Validate the built-in sample data (this should pass)
 validate_input_data(sample_variants)
 ```
@@ -80,7 +80,7 @@ validate_input_data(sample_variants)
 
 Use `predict_pathogenicity()` on the sample data to get predictions. The function returns the predicted class and the probability of the variant being pathogenic (class "1").
 
-```{r prediction-example}
+```{r prediction-example, message=FALSE, warning=FALSE, results='hide'}
 # Use the sample data included in the package
 predictions <- predict_pathogenicity(sample_variants)
 
@@ -101,7 +101,7 @@ The package provides two functions to visualize what drives the decisions of the
 
 `plot_rf_importance()` generates a bar chart showing which features had the most influence on the model's predictions.
 
-```{r importance-plot, fig.width=8, fig.height=6}
+```{r importance-plot, fig.width=7, fig.height=4, message=FALSE, warning=FALSE}
 plot_rf_importance()
 ```
 
@@ -113,7 +113,7 @@ plot_rf_importance()
 
 * **Confusion Matrix**: This plot evaluates performance of the model on a specific dataset. By default, it uses the built-in sample_variants data. If you provide your own newdata, this plot will update to show the accuracy of the model on that specific data.
 
-```{r diagnostics-plot, fig.width=10, fig.height=5}
+```{r diagnostics-plot, fig.width=10, fig.height=5, message=FALSE, warning=FALSE}
 plot_rf_diagnostics()
 ```
 

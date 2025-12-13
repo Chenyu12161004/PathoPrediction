@@ -57,10 +57,6 @@ This means it is better at correctly identifying true pathogenic
 variants, which minimizes the risk of missing a potentially significant
 variant, providing a more cautious and reliable result.
 
-    ## ℹ Loading PathoPrediction
-
-    ## Warning: package 'testthat' was built under R version 4.5.2
-
 | Indicator   | XGBoost | RF (90% Training) | RF (80% Training) |
 |:------------|--------:|------------------:|------------------:|
 | AUROC       |  0.7382 |            0.7397 |            0.7514 |
@@ -105,8 +101,6 @@ First, load the package:
 devtools::load_all()
 ```
 
-    ## ℹ Loading PathoPrediction
-
 ### Data validation
 
 Before making predictions, it is a good practice to validate the input
@@ -118,21 +112,6 @@ and data types.
 validate_input_data(sample_variants)
 ```
 
-    ## Starting Data Validation
-
-    ## All required columns are present.
-
-    ## Warning in recipes::bake(recipe_obj, new_data = newdata): ! There were 31 columns that were factors when the recipe was prepped:
-    ## • `CHROM`, `REF`, `ALT`, `CLNDISDB`, `CLNDISDBINCL`, `CLNDN`, `CLNDNINCL`,
-    ##   `CLNHGVS`, `CLNSIGINCL`, `CLNVC`, `CLNVI`, `MC`, `Allele`, `Consequence`,
-    ##   `IMPACT`, `SYMBOL`, `Feature_type`, `Feature`, …, `MOTIF_NAME`, and
-    ##   `HIGH_INF_POS`
-    ## ℹ This may cause errors when processing new data.
-
-    ## Data is compatible with the model's preprocessing steps.
-
-    ## Validation Successful
-
 ### Predict Pathogenicity
 
 Use `predict_pathogenicity()` on the sample data to get predictions. The
@@ -142,37 +121,11 @@ being pathogenic (class “1”).
 ``` r
 # Use the sample data included in the package
 predictions <- predict_pathogenicity(sample_variants)
-```
 
-    ## Loading Random Forest model and preprocessing recipe...
-
-    ## Processing new data...
-
-    ## Warning in recipes::bake(recipe_obj, new_data = newdata): ! There were 31 columns that were factors when the recipe was prepped:
-    ## • `CHROM`, `REF`, `ALT`, `CLNDISDB`, `CLNDISDBINCL`, `CLNDN`, `CLNDNINCL`,
-    ##   `CLNHGVS`, `CLNSIGINCL`, `CLNVC`, `CLNVI`, `MC`, `Allele`, `Consequence`,
-    ##   `IMPACT`, `SYMBOL`, `Feature_type`, `Feature`, …, `MOTIF_NAME`, and
-    ##   `HIGH_INF_POS`
-    ## ℹ This may cause errors when processing new data.
-
-    ## Making predictions...
-
-    ## Done.
-
-``` r
 # View the key prediction results
 result_subset <- predictions[, c("CADD_PHRED", "CADD_RAW", ".pred_class", ".pred_prob_pathogenic")]
 knitr::kable(head(result_subset))
 ```
-
-| CADD_PHRED | CADD_RAW | .pred_class | .pred_prob_pathogenic |
-|-----------:|---------:|:------------|----------------------:|
-|     17.630 | 2.218361 | 1           |                 0.666 |
-|     23.300 | 3.717784 | 0           |                 0.014 |
-|     16.280 | 2.010398 | 1           |                 0.520 |
-|     28.000 | 6.029584 | 0           |                 0.196 |
-|     25.300 | 5.093486 | 0           |                 0.374 |
-|      8.856 | 0.704474 | 1           |                 0.714 |
 
 Explanation of the new columns in the report:
 
@@ -195,8 +148,6 @@ the most influence on the model’s predictions.
 plot_rf_importance()
 ```
 
-    ## Loading Random Forest model...
-
 ![](README_files/figure-gfm/importance-plot-1.png)<!-- -->
 
 #### Model Diagnostics
@@ -218,10 +169,6 @@ final confusion matrix.
 ``` r
 plot_rf_diagnostics()
 ```
-
-    ## Loading Random Forest model...
-
-    ## No 'newdata' provided. Displaying confusion matrix from OOB samples.
 
 ![](README_files/figure-gfm/diagnostics-plot-1.png)<!-- -->
 
